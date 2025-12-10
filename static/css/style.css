@@ -1,0 +1,595 @@
+/* style.css (V4: Premium Business Edition) */
+/* ==========================================================================
+   1. Konfigurasi Global & Palette Warna Premium
+   ========================================================================== */
+   :root {
+    /* Brand Colors - Nuansa Korporat Modern */
+    --primary-blue: #3b82f6;        /* Operasional / Unit */
+    --primary-blue-soft: #eff6ff;
+    --success-green: #10b981;       /* Finansial / Revenue */
+    --success-green-dark: #059669;
+    --success-green-soft: #ecfdf5;
+    
+    /* Backgrounds */
+    --bg-main: #f8fafc;
+    --bg-glass: rgba(255, 255, 255, 0.95); /* Lebih solid agar mudah dibaca */
+    
+    /* Text */
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    
+    /* UI Elements */
+    --border-soft: rgba(226, 232, 240, 0.8);
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Radius & Spacing */
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ==========================================================================
+   2. Reset & Tipografi
+   ========================================================================== */
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Aksen Background (Blob - Dekoratif) */
+.bg-shape {
+    position: fixed;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(80px);
+    opacity: 0.6;
+}
+.shape-1 { width: 400px; height: 400px; background: #e0e7ff; top: -100px; right: -100px; }
+.shape-2 { width: 300px; height: 300px; background: #dbeafe; bottom: -50px; left: -50px; }
+
+/* ==========================================================================
+   3. Header Mewah
+   ========================================================================== */
+.main-header {
+    text-align: center;
+    padding: 50px 20px 30px; /* Padding disesuaikan */
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.logo-icon {
+    background: var(--primary-blue);
+    color: white;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.logo-text {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.badge {
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    color: white;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    vertical-align: middle;
+    margin-left: 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(147, 51, 234, 0.3);
+}
+
+.tagline {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   4. Grid & Layout Card (Responsif)
+   ========================================================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(400px, 1fr) 1.3fr; /* Panel kanan sedikit lebih lebar */
+    gap: 32px;
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto 60px;
+    align-items: start;
+}
+
+.card {
+    background: var(--bg-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-soft);
+    padding: 0;
+    backdrop-filter: blur(12px);
+    
+    /* PERBAIKAN: JANGAN gunakan overflow: hidden agar tooltip bisa keluar */
+    position: relative; 
+}
+
+/* Card Header Stylized */
+.card-header {
+    background: #fff;
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-icon-bg {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bg-blue { background: var(--primary-blue-soft); color: var(--primary-blue); }
+.bg-green { background: var(--success-green-soft); color: var(--success-green-dark); }
+
+.card-header h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* ==========================================================================
+   5. Form & Tooltips (PERBAIKAN FITUR KUNCI)
+   ========================================================================== */
+#prediction-form {
+    padding: 32px;
+}
+
+.form-section {
+    margin-bottom: 32px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 24px;
+    background: #ffffff;
+    transition: var(--transition);
+}
+
+.form-section:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    border-color: #cbd5e1;
+}
+
+.section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+}
+
+.grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 0; /* Reset margin bottom, dihandle oleh grid gap */
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+input, select {
+    padding: 12px 16px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    background: #f8fafc;
+    color: var(--text-primary);
+    width: 100%;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* --- THE NEW TOOLTIPS --- */
+/* Diperbaiki agar tidak terpotong dan selalu di atas */
+.tooltip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #cbd5e1;
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: help;
+    position: relative; /* Penting untuk positioning tooltip text */
+    transition: var(--transition);
+}
+
+.tooltip:hover {
+    background: var(--primary-blue);
+    transform: scale(1.1);
+}
+
+/* Tooltip Text Bubble */
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%; /* Muncul di ATAS ikon */
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    width: max-content;
+    max-width: 250px;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.4;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+    z-index: 1000; /* Z-index sangat tinggi agar selalu paling depan */
+    pointer-events: none;
+}
+
+/* Arrow Tooltip (Segitiga kecil di bawah bubble) */
+.tooltip::before {
+    content: "";
+    position: absolute;
+    bottom: 85%; /* Sedikit tumpang tindih dengan bottom: 100% tooltip text */
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    border: 6px solid transparent;
+    border-top-color: #0f172a;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.2s;
+    z-index: 1000;
+}
+
+/* Efek Muncul saat Hover */
+.tooltip:hover::after,
+.tooltip:hover::before {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px); /* Sedikit bergeser ke bawah saat muncul */
+}
+
+/* --- Submit Button --- */
+.submit-button {
+    margin-top: 24px;
+    width: 100%;
+    padding: 16px;
+    background: var(--primary-blue);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+    transition: var(--transition);
+}
+
+.submit-button:hover:not(:disabled) {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+}
+.submit-button:active:not(:disabled) { transform: translateY(0); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+.submit-button:disabled {
+    background: var(--text-secondary);
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   6. Dashboard Hasil (VISUALISASI UTAMA)
+   ========================================================================== */
+#result-card {
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-wrapper {
+    padding: 40px;
+    flex: 1;
+}
+
+/* Grid untuk Metrik Unit dan Revenue */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.metric-item {
+    border-radius: var(--radius-md);
+    padding: 24px;
+    text-align: center;
+    border: 1px solid;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Volume Metric Card Style */
+.volume-metric {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+.volume-metric .metric-value {
+    color: var(--text-primary);
+}
+
+/* Revenue Metric Card (Highlight Hijau - Lebih menonjol) */
+.revenue-metric {
+    background: var(--success-green-soft);
+    border-color: #d1fae5;
+    position: relative;
+    overflow: hidden; /* Hanya overflow di dalam card ini yang hidden untuk dekorasi */
+}
+/* Watermark Dollar Sign di background kartu Revenue */
+.revenue-metric::before {
+    content: "$";
+    position: absolute;
+    font-size: 8rem;
+    color: var(--success-green);
+    opacity: 0.1;
+    right: -20px;
+    bottom: -30px;
+    font-family: serif;
+    font-style: italic;
+    pointer-events: none;
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+.metric-value-group {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 4px;
+    position: relative; 
+    z-index: 2; /* Agar di atas watermark */
+}
+
+.metric-value {
+    font-size: clamp(2rem, 3vw, 3rem); /* Responsive font size */
+    font-weight: 800;
+    line-height: 1;
+    font-feature-settings: "tnum"; /* Tabular figures agar angka rata */
+}
+
+.revenue-metric .metric-value,
+.revenue-metric .currency-symbol {
+    color: var(--success-green-dark);
+}
+
+.currency-symbol { font-size: 1.5rem; font-weight: 600; margin-right: 2px;}
+.metric-unit { font-size: 1rem; color: var(--text-secondary); font-weight: 600; }
+.metric-footer { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; position: relative; z-index: 2; }
+
+/* Box Rekomendasi Bisnis */
+.recommendation-box {
+    background: linear-gradient(to right, #f8fafc, #f1f5f9);
+    border-left: 4px solid var(--primary-blue);
+    padding: 24px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.box-title {
+    margin: 0 0 16px 0;
+    font-size: 1.1rem;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.rec-text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.8;
+}
+
+/* Badge di dalam rekomendasi (yang digenerate app.py) */
+.status-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+.status-badge.high { background: #fee2e2; color: #b91c1c; }
+.status-badge.good { background: #dcfce7; color: #15803d; }
+.status-badge.mid { background: #fef9c3; color: #a16207; }
+.status-badge.low { background: #f1f5f9; color: #64748b; }
+
+.insight-list { padding-left: 20px; margin: 15px 0; }
+.insight-list li { margin-bottom: 8px; }
+.insight-closing { font-size: 0.9rem; font-style: italic; color: var(--text-secondary); border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 15px;}
+
+/* Reset Button */
+.reset-btn {
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    padding: 12px;
+    background: transparent;
+    border: 1px dashed var(--border-soft);
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: 0.2s;
+    font-size: 0.9rem;
+}
+.reset-btn:hover { background: #f8fafc; border-color: var(--text-muted); color: var(--text-primary); }
+
+/* ==========================================================================
+   7. State Views (Loading & Placeholder)
+   ========================================================================== */
+.state-view {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 40px;
+    text-align: center;
+    color: var(--text-secondary);
+    height: 100%;
+}
+
+/* Loader Animation Modern */
+.loader-animation {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+.dot {
+    width: 14px;
+    height: 14px;
+    background: var(--primary-blue);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+.loader-text { font-weight: 500; font-size: 1rem; color: var(--text-primary); }
+
+/* Error View */
+#error-message svg { color: #ef4444; width: 48px; height: 48px; margin-bottom: 16px; }
+#error-text { color: #b91c1c; font-weight: 500; }
+.error-view {
+    background: #fef2f2;
+    border-radius: 12px;
+    border: 1px solid #fecaca;
+    height: auto; /* Agar tidak stretch penuh di mode error */
+    flex: 0; 
+}
+
+/* ==========================================================================
+   8. Animation Helpers (Smooth Entry)
+   ========================================================================== */
+.fade-in-down { animation: fadeInDown 0.8s ease-out forwards; }
+.fade-in-left { animation: fadeInLeft 0.8s ease-out 0.2s forwards; opacity: 0; }
+.fade-in-right { animation: fadeInRight 0.8s ease-out 0.4s forwards; opacity: 0; }
+
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+/* Collapsible & Helper Classes */
+.collapsed-section .section-content { display: none; }
+.toggle-trigger { cursor: pointer; display: flex; justify-content: space-between; user-select: none; }
+.toggle-trigger:hover { color: var(--primary-blue); }
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   9. Media Queries untuk Responsivitas Mobile
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .dashboard-grid { grid-template-columns: 1fr; gap: 32px;}
+    .metrics-grid { gap: 16px; }
+}
+
+@media (max-width: 640px) {
+    body { padding: 15px; }
+    .grid-2-col { grid-template-columns: 1fr; gap: 16px; }
+    .card-header, #prediction-form, .result-wrapper { padding: 24px 20px; }
+    .logo-text { font-size: 1.5rem; }
+    .card-title { font-size: 1.25rem; margin-bottom: 24px;}
+    .tooltip::after { max-width: 200px; font-size: 0.7rem; }
+}
+
+/* Styling Scrollbar Kustom (Final Touch) */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+    border: 3px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
